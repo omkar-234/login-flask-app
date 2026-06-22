@@ -1,0 +1,25 @@
+name: Flask Login Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Python
+        run: python3 --version
+
+      - name: Install Flask
+        run: pip3 install -r requirements.txt
+
+      - name: Run Flask App
+        run: |
+          pkill -f "python3 app.py" || true
+          nohup python3 app.py > flask.log 2>&1 &
